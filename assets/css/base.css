@@ -1,0 +1,169 @@
+/********************** IMPORT DES POLICES **********************/
+@font-face {
+    font-family: "Heebo", sans-serif;
+    src: url(/assets/fonts/heebo/Heebo-Regular.ttf);
+}
+
+/********************** STYLE GLOBAL **********************/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a {
+  color: white;
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+body {
+  background-color: #090A0B;
+  font-family: "Heebo", sans-serif;
+  margin: 4rem 8rem;
+}
+
+/********************** HEADER **********************/
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+nav ul {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.header-right {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.header-right img {
+  transform: rotate(180deg);
+}
+
+.right-arrow {
+  width: 1rem;
+  height: auto;
+}
+
+
+/********************** FILTRE DE FILM **********************/
+#filters-form{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;                
+  margin-top: 2rem;
+}
+
+#filters-form select,
+#filters-form label,
+#filters-form .search{
+  background:#1f1f1f;
+  border:1px solid #333;
+  color:#fff;
+  font-weight:700;
+  font-size:1.3rem;
+  line-height:1;
+}
+
+/* Selects (Genres / Langues) */
+#filters-form select{
+  padding: 1rem;
+}
+
+/* Checkbox 4K */
+#filters-form label{
+  display:inline-flex; align-items:center; gap:.6rem;
+  padding:0.5rem 1rem
+}
+
+.filter.toggle-4k{
+  background:#1f1f1f;
+  border:1px solid #333;
+  color:#fff;
+  border-radius:6px;
+  padding:.65rem 1rem;
+  font:700 1.3rem/1 "Heebo-bold", sans-serif;
+  cursor:pointer;
+  transition:filter 0.2s ease, background 0.2s ease;
+}
+.filter.toggle-4k:hover{
+    background: #FEB91E; 
+    color: #1f1f1f;
+}
+
+/* actif */
+.filter.toggle-4k[aria-pressed="true"]{
+    background: #FEB91E; 
+    color: #1f1f1f;
+}
+
+/* Recherche */
+#filters-form .search,
+#filters-form input[type="search"]{
+  padding:.7rem 1rem;
+  min-width:220px;
+  background-color: #1f1f1f;
+  border: none;
+}
+
+/* Bouton Rechercher */
+#filters-form button[type="submit"]{
+  border-radius:6px; padding:.7rem 1.2rem;
+  font-weight:800; cursor:pointer;
+}
+
+/* Input de recherche avec loupe cliquable */
+.search-wrap{
+  position: relative;
+  display: flex;
+}
+
+.search-wrap input[type="search"]{
+  background: #1f1f1f;
+  border: 1px solid #333;
+  color: #fff;
+  border-radius: 6px;
+  padding: .9rem 1rem;
+  padding-left: 3rem;          
+  min-width: 320px;
+  font: 600 1.3rem/1 "Heebo-thin", sans-serif;
+}
+
+.search-wrap input::placeholder{
+  color: #bdbdbd;
+  padding: 3rem;
+  opacity: 39%;
+}
+
+/* Bouton loupe à l’intérieur du champ */
+.search-btn{
+  position: absolute;
+  top: 50%;
+  left: .8rem;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;           
+}
+
+.search-btn img{
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}

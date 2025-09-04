@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Borne Pathé — Catalogue</title>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/catalogue.css">
+</head>
+<body>
+    
+    <!-- HEADER -->
+    <header>
+        <!-- Navigation princiaple -->
+        <nav>
+            <ul>
+                <!-- Retour a l'acceuil-->
+                <li><a href="index.html">Acceueil</a></li>
+
+                <li><img class="right-arrow" src="/assets/icons/fleche1-droite.png" alt=""></li>
+
+                <!-- Page actuel -->
+                <li><a class="actuel" href="catalogue.html">Choisir une séance</a></li>
+            </ul>
+        </nav>
+
+        <!-- Bouton "Retour"-->
+        <div class="header-right btn-primary">
+            <img class="right-arrow" src="/assets/icons/fleche1-droite.png" alt="">
+            <a href="index.html">Retour</a>
+        </div>
+    </header>
+
+    <!-- Filtres très simples -->
+    <form id="filters-form">
+        <select id="filtre-genre" name="genre">
+            <option value="">Genres</option>
+            <option value="Épouvante">Épouvante</option>
+            <option value="Horreur">Horreur</option>
+            <option value="Thriller">Thriller</option>
+            <option value="Arts Martiaux">Arts Martiaux</option>
+            <option value="Comédie">Comédie</option>
+            <option value="Action">Action</option>
+            <option value="Animation">Animation</option>
+            <option value="Fantastique">Fantastique</option>
+        </select>
+
+        <!-- 4K : bouton toggle + valeur envoyée via input hidden -->
+        <button type="button" id="btn-4k" class="filter toggle-4k" aria-label="Filtre 4K">
+        4K
+        </button>
+        <input type="hidden" id="4k" value="0">
+
+
+        <select id="filtre-lang" name="lang">
+            <option value="">Toutes les langues</option>
+            <option value="VF">VF</option>
+            <option value="VO">VO</option>
+            <option value="VOSTFR">VOSTFR</option>
+        </select>
+
+        <div class="search-wrap">
+            <button type="submit" class="search-btn" aria-label="Rechercher">
+                <img src="/assets/icons/loupe.png" alt="">
+            </button> 
+            <input type="search" id="filtre-search" name="q" placeholder="Rechercher ..." />
+        </div>
+    </form>
+
+
+    <section>
+    <div class="main-container">
+        <div class="card-container" id="films"></div>
+    </div>
+    </section>
+
+    <template id="template-card">
+        <article class="card">
+            <div class="card-content">
+            <img class="poster" alt="" />
+                <div class="meta">
+                    <h3 class="title"></h3>
+                    <p class="info">
+                        <span class="genres"></span>
+                        <span class="duration"></span>
+                        <span class="age warning"></span>
+                        <span class="violence warning"></span>
+                    </p>
+                </div>
+            </div>
+            <div class="card-seance">
+            <ul class="seance-content"></ul>
+            </div>
+        </article>
+    </template>
+
+    <div class="cursor"></div>
+
+    <script src="/assets/js/catalogue.js"></script>
+    <script src="/assets/js/mouse.js"></script>
+</body>
+</html>

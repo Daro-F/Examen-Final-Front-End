@@ -1,0 +1,409 @@
+/********************** IMPORT DES POLICES **********************/
+@font-face {
+    font-family: "Heebo", sans-serif;
+    src: url(/assets/fonts/heebo/Heebo-Regular.ttf);
+}
+
+/********************** STYLE GLOBAL **********************/
+html, body { 
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+a { 
+    color: white; 
+    text-decoration: none; }
+
+li { 
+    list-style: none; 
+}
+
+body {
+    background-color: #090A0B;
+    font-family: "Heebo", sans-serif;
+}
+
+/* Lien de la page courante (fil d’Ariane) */
+.actuel {
+    color: #DAA846;
+    text-decoration: underline;
+}
+
+/********************** NAV **********************/
+nav ul {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.header-right {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+/* Flèche de retour (inversé) */
+.header-right img { 
+    transform: rotate(180deg); 
+}
+
+/* Pictogramme flèche */
+.right-arrow {
+    width: 1rem;
+    height: auto;
+}
+
+/********************** MAIN (2 COLONNES) **********************/
+main{
+    display:grid;
+    grid-template-columns: 42% 58%; 
+    min-height:100vh;
+    color: white;
+}
+@media (max-width: 1900px) {
+    main {
+        grid-template-columns: 30% 70%;
+    }
+}
+
+
+/********************** COLONNE GAUCHE — FILM **********************/
+.col-left {
+    position: relative;
+}
+@media (max-width: 1900px) {
+    .col-left {
+        position: fixed;
+        top: 0; 
+        left: 0;
+        width: 42%;
+        height: 100vh;
+        overflow: hidden;
+        z-index: 2;
+    }
+}
+
+/* Background affiché en cover */
+.col-left-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 30%;
+}
+
+/* Conteneur interne (marges maquette) */
+.container-film {
+    margin: 4rem 8rem;
+    z-index: 1;      
+    position: relative;   
+}
+@media (max-width: 1900px) {
+    .container-film {
+        margin: 3rem 2rem;
+        overflow: hidden;
+    }
+}
+
+/* Bloc infos film */
+.film-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 4rem; 
+    gap: 2rem; 
+}
+
+/* Affiche */
+.film-poster {
+    max-width: 40%;    
+    height: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+/* Titre du film */
+.film-titre {
+    font-size: 4rem;
+    text-align: center;
+}
+
+/* Bouton “Changer de film” */
+.btn-film {
+    background-color: rgba(138, 138, 138, 0.759);
+    padding: 1rem 4rem;
+    border-radius: 50px;
+    transition: transform 0.5s ease, background 0.5s ease;
+    font-size: 1.2rem;
+}
+.btn-film:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Bloc “Séance” (titre + horaires) */
+.seance-content {
+    font-size: 1.1rem;
+    display: flex;
+    gap: 2rem;
+    align-items: baseline;
+}
+.seance-content h3 { font-size: 1.5rem; }
+
+/* Heure + langue (ligne principale) */
+.seance-horraire-content {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Fin prévue */
+.seance-fin {
+    margin-top: 0.5rem;
+    opacity: 50%;
+}
+
+/********************** COLONNE DROITE — SALLE & SIÈGES **********************/
+.col-right {
+    background-color: white;
+    min-height: 100vh;
+}
+@media (max-width: 1900px) {
+    .col-right {
+        position: absolute;
+        margin-left: 42%;
+        width: 58%;
+        background: #fff;
+        overflow-y: scroll;         
+        scrollbar-width: none;   
+    }
+
+    .col-right::-webkit-scrollbar {
+        display: none;             
+    }
+}
+
+/* Bandeau supérieur (Salle + retour) */
+.top-bar-left {
+    margin: 4rem 4rem 6rem;
+    color: #1C2129;
+    font-weight: bold;
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+@media (max-width: 1900px) {
+    .top-bar-left {
+        margin: 2rem 4rem;
+    }
+}
+
+.top-bar-content {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+.top-bar-content img { 
+    width: 1.5rem; 
+}
+
+/* Flèche gauche (retour) */
+.left-arrow {
+    transform: rotate(180deg);
+    width: 1.5rem;
+}
+
+.top-bar-right {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* Titre */
+.seats-title {
+    color: #1C2129;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.seats-title h1 { 
+    font-size: 2.5rem; 
+}
+
+/********************** GRILLE DE SIÈGES **********************/
+/* Conteneur des 3 blocs (gauche/centre/droite) */
+.seat-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px; 
+    margin: 7rem 0 4rem;
+}
+
+/* Colonnes */
+.col-left-seats,
+.col-center-seats,
+.col-right-seats {
+    display: grid;
+    grid-auto-rows: 28px; /* hauteur de ligne = taille siège */
+    gap: 8px;
+}
+
+.col-left-seats,
+.col-right-seats {
+    grid-template-columns: repeat(3, 28px);
+}
+
+/* Bloc central (16 sièges par rangée) */
+.col-center-seats {
+    grid-template-columns: repeat(16, 28px);
+    align-items: center;
+}
+
+/* Image d’un siège */
+.seat img {
+    width: 28px;
+    height: 28px;
+    display: block;
+    cursor: pointer;
+}
+
+/* Effet au survol des sièges */
+.seat[data-state="free"] img:hover,
+.seat.picto-pmr img:hover {
+  transform: scale(1.1);
+}
+
+.seat img {
+  transition: transform 150ms ease;
+}
+
+.seat[data-state="mine"] {
+    scale: 1.1;
+}
+
+.seat[data-state="taken"] img {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.picto-pmr {
+    background-color: #DAA846;
+    border-radius: 15%;
+    padding: 4px 4px;
+    display: flex;
+    justify-content: center;
+}
+
+.picto-pmr img {
+    width: 20px;
+    height: 20px;
+}
+
+.picto-pmr-selected {
+    background-color: #1f9446;
+    border-radius: 15%;
+    padding: 4px 4px;
+    display: flex;
+    justify-content: center;
+}
+
+/********************** BANDEAU “ÉCRAN” **********************/
+.screen-wrap {
+    display: flex;
+    align-items: center;
+    gap: 3rem;                 
+    margin: 1.5rem 18rem 0;     
+}
+
+.screen-line {
+    flex: 1;                   
+    height: 16px;
+    background: #DAA846;       
+    border-radius: 2px;
+}
+
+.screen-label {
+    margin: 0;
+    color: #DAA846;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+/********************** LÉGENDE **********************/
+.legend-wrap {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin: 4rem;
+}
+@media (max-width: 1900px) {
+    .legend-wrap {
+        margin: 3rem 2rem;
+    }
+}
+
+.legend-left {
+    display:flex;
+    align-items:center;
+    gap: 4rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  gap: 0.5rem;
+  color:#1C2129;
+  font-weight: 600;
+}
+
+.legend-item img {
+    width:40px;
+    height:40px;
+}
+.legend-right {
+    color: #1C2129;
+    opacity: 85%;
+    font-size: 1.2rem;
+}
+
+/********************** CTA — RÉSERVER **********************/
+.reserve-cta {
+    width: 100%;
+    padding: 1.6rem;         
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #FDB515;
+    color: #111;
+    font-weight: 800;
+    font-size: 1.25rem;
+    border: 0;
+    gap: 1rem;
+    cursor: pointer;
+}
+@media (max-width: 1900px) {
+    .reserve-cta {
+        position: fixed;
+        bottom: 0;
+        width: 58%;
+    }
+}
+
+/* Désactivé si aucune place choisie */
+.reserve-cta.is-disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+/* __ Pour visé le bouton */
+.reserve-cta__arrow {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+}

@@ -1,0 +1,113 @@
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Borne Pathé — Paiement</title>
+    <link rel="stylesheet" href="/assets/css/components.css">
+    <link rel="stylesheet" href="/assets/css/seats.css">
+    <link rel="stylesheet" href="/assets/css/paiement.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <main>
+
+        <section class="col-left">
+            <div class="container-film">
+                <nav>
+                    <ul>
+                        <!-- Retour a l'acceuil-->
+                        <li><a href="index.html">Acceueil</a></li>
+
+                        <li><img class="right-arrow" src="/assets/icons/fleche1-droite.png" alt=""></li>
+
+                        <!-- Page du catalogue -->
+                        <li><a href="catalogue.html">Choisir une séance</a></li>
+
+                        <li><img class="right-arrow" src="/assets/icons/fleche1-droite.png" alt=""></li>
+
+                        <!-- Page actuel -->
+                        <li><a href="seats.html">Vos places</a></li>
+
+                        <li><img class="right-arrow" src="/assets/icons/fleche1-droite.png" alt=""></li>
+
+                        <li><a href="tarifs.html">Vos places</a></li>
+
+                        <li><img class="right-arrow" src="/assets/icons/fleche1-droite.png" alt=""></li>
+
+                        <li><a href="tarifs.html">Snacks</a></li>
+
+                        <li><img class="right-arrow" src="/assets/icons/fleche1-droite.png" alt=""></li>
+
+                        <li><a class="actuel" href="paiement.html">Paiement</a></li>
+
+                    </ul>
+                </nav>
+                <div class="film-content">
+                    <img src="/assets/images/logo/cine-pathe-logo-white.png" alt="Logo pathé blanc">
+                    <!-- tarifs.js ajoutera :
+                        - l’affiche (.film-poster)
+                        - le titre (.film-titre)
+                        - le bouton 'Changer de film' (.btn-film)
+                        - le bloc séance (.seance-container) -->
+                </div>
+            </div>
+        </section>
+
+        <section class="col-right">
+
+            <!-- Paiement -->
+            <div class="paiement-box">
+                <h2 class="paiement-title">Choisir mon mode de paiement</h2>
+
+                <!-- Accordéon de paiement -->
+                <div class="paiement-accordion">
+
+                    <!-- Carte bancaire -->
+                    <div class="paiement-carte">
+                        <label class="paiement-item">
+                            <div class="paiement-carte-head">
+                                <span class="paiement-carte-title">Carte bancaire</span>
+                                <img class="paiement-carte-logo" src="/assets/images/logo/cb-logo.png" alt="logo carte bancaire">
+                            </div>
+                            <div class="paiement-panel">
+                                <form id="paiement-form-carte" autocomplete="off" novalidate>
+                                    <div class="paiement-field">
+                                        <i class="fa-regular fa-credit-card"></i>
+                                        <input id="cardNumber" inputmode="numeric" maxlength="19" placeholder="Numéro de carte">
+                                    </div>
+                                    <div class="paiement-row">
+                                        <div class="paiement-col">
+                                            <label>Date d'expiration</label>
+                                            <div>
+                                                <i class="fa-regular fa-calendar"></i>
+                                                <input id="cardExp" inputmode="numeric" maxlength="5" placeholder="MM/AA">
+                                            </div>
+                                        </div>
+                                        <div class="paiement-col">
+                                            <label>Cryptogramme</label>
+                                            <div>
+                                                <i class="fa-solid fa-unlock"></i>
+                                                <input id="cardCvc" inputmode="numeric" maxlength="3">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Google Pay -->
+                    <label class="paiement-item">
+                        <div class="paiement-google-head">
+                            <span class="paiement-google-title">Google Pay</span>
+                            <button><img class="paiement-google-logo" src="/assets/images/logo/google-pay-logo.png" alt="logo google pay"></button>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <script src="/assets/js/paiement.js"></script>
+</body>
+</html>
